@@ -1,0 +1,136 @@
+﻿@page "/libros"
+
+@using Repaso1P2.Models
+@using Repaso1P2.Services
+
+@inject ProductoService productoService
+
+<h3 class="mb-4">
+    Registro de Libros
+</h3>
+
+<div class="card shadow p-4">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Código del Producto
+        </label>
+
+        <input class="form-control"
+               @bind="nuevoLibro.CodigoProducto" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Nombre del Producto
+        </label>
+
+        <input class="form-control"
+               @bind="nuevoLibro.NombreProducto" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Descripción
+        </label>
+
+        <input class="form-control"
+               @bind="nuevoLibro.DescripcionProducto" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Precio Compra
+        </label>
+
+        <input type="number"
+               class="form-control"
+               @bind="nuevoLibro.PrecioCompra" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Precio Venta
+        </label>
+
+        <input type="number"
+               class="form-control"
+               @bind="nuevoLibro.PrecioVenta" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Editorial
+        </label>
+
+        <input class="form-control"
+               @bind="nuevoLibro.Editorial" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Categoría
+        </label>
+
+        <input class="form-control"
+               @bind="nuevoLibro.Categoria" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Autor
+        </label>
+
+        <input class="form-control"
+               @bind="nuevoLibro.Autor" />
+
+    </div>
+
+    <button class="btn btn-primary"
+            @onclick="GuardarLibro">
+
+        Guardar Libro
+
+    </button>
+
+</div>
+
+@if (mensaje != "")
+{
+    <div class="alert alert-success mt-3">
+
+        @mensaje
+
+    </div>
+}
+
+@code {
+
+    private Libro nuevoLibro = new();
+
+    private string mensaje = "";
+
+    private void GuardarLibro()
+    {
+        productoService.GuardarProducto(nuevoLibro);
+
+        mensaje = "Libro guardado correctamente";
+
+        nuevoLibro = new Libro();
+    }
+}
