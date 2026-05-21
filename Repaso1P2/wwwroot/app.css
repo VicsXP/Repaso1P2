@@ -36,3 +36,39 @@ h1:focus {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f6f9;
+}
+
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+}
+
+.sidebar-link {
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(255,255,255,0.15);
+    color: white;
+    transform: translateX(5px);
+}
+
+.topbar {
+    background-color: white;
+    padding: 15px 25px;
+}
+
+.content-card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px;
+}

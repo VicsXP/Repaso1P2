@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "Editorial": "SkyBlue",
+    "Categoria": "Ficcion",
+    "Autor": "George Orwell",
+    "CodigoProducto": "1",
+    "NombreProducto": "Animal Farm",
+    "DescripcionProducto": "Libro sobre animales en una granja",
+    "PrecioCompra": 200,
+    "PrecioVenta": 350
+  }
+]
